@@ -1,7 +1,7 @@
 
 # Getting Started
 
-## Third-Party Dependencies
+### Third-Party Dependencies
 
 # Model and Engine
 
