@@ -5,14 +5,15 @@
 
 # Model and Engine
 In this section, we overview the project's model & system architecture and introduce our solutions to several security concerns. 
-
+### Story Map
 <img src="https://raw.githubusercontent.com/gty929/IMAGician/main/.github/images/Story_Map_1.png?token=GHSAT0AAAAAABMA6L6PC7TE3LJKVNK7F25GYQHJ6QA" alt="Story Map page 1" width="500"/>
 <img src="https://raw.githubusercontent.com/gty929/IMAGician/main/.github/images/Story_Map_2.png?token=GHSAT0AAAAAABMA6L6OTFDMPDESPFBBCOYSYQHJ7DQ" alt="Story Map page 2" width="500"/>
 <br><br>
 
-The charts above demonstrate the story map of the mobile app, and the diagram below shows our system architecture.
-<br><br>
+The charts above demonstrate the story map of the mobile app. From the user's perspective, the app design can be divided into four stages. For each stage, we list our goals for a skeletal product and a minimum viable product (MVP), as well as other stretch goals. Brief implementation tips are also included.
+<br><be>
 
+### System Architecture for MVP
 <img src="https://raw.githubusercontent.com/gty929/IMAGician/main/.github/images/System_Engine.png?token=GHSAT0AAAAAABMA6L6ONGCQ5UC6XR7TTQYGYQHBG4A" alt="System Engine Diagram" width="1000"/>
 <br><br>
 
@@ -22,7 +23,7 @@ To generate a new digital watermark, a user must register and log into an Author
 
 Whoever receives the image, known as the Viewer, can retrieve the digital watermark without login. The app will extract the tag, query the main handler, and verify the image checksum. Aside from public messages, the viewer may also enter the passcode to access the encrypted messages.
 
-To further illustrate how each module works, we list the Q&A to some common cybersecurity concerns. Note that some countermeasures are not guaranteed in the minimal viable product.
+To further illustrate how each module works, we list the Q&A to some common cybersecurity concerns. Note that some measures are not guaranteed in the minimal viable product.
 
 * Can attackers invalidate my watermark by modifying some pixels / taking a screenshot / adding noise / reformating / compressing / cropping the image?
 > It depends on the steganography algorithm. For the minimum viable product, we intend to use the Least Significant Bit (LSB) method. By embedding redundant information, the watermark can resist cropping attacks. For the stretch goal, we intend to use a more robust model based on machine learning to resist most modifications. For example, [StegaStamp](https://github.com/tancik/StegaStamp) can retrieve the embedded information from an image that is printed out and rescanned. To destroy the watermark, the attacker has to modify the image thoroughly, creating identifiable artifacts. More discussion about the steganography algorithms can be found [here](https://github.com/gty929/IMAGician/wiki/Steganographic-Algorithms).
