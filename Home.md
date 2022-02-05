@@ -4,7 +4,7 @@
 ### Third-Party Dependencies
 
 # Model and Engine
-
+![System Engine Diagram](https://raw.githubusercontent.com/gty929/IMAGician/main/.github/images/System_Engine.png)
 # APIs and Controller
 
 # View UI/UX
