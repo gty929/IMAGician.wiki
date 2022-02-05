@@ -42,7 +42,7 @@ Your account password will be salted and hashed before being transmitted to the 
 > No, random bits will be padded before encryption to prevent this problem.
 <br><br>
 * Will the image checksum reveal any information about the image I'm using?
-No, we will use SHA256 as the hashing function to generate a 64-bit checksum for the whole image, so you don't need to worry about the vulnerability of [ECB mode](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#Electronic_codebook_(ECB)). Also, the checksum is calculated for the image with the watermark, and we will ensure that there is some randomness in the embedding process. Therefore, the attacker cannot use the checksum to verify if you are using a certain base image. 
+> No, we will use SHA256 as the hashing function to generate a 64-bit checksum for the whole image, so you don't need to worry about the vulnerability of [ECB mode](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#Electronic_codebook_(ECB)). Also, the checksum is calculated for the image with the watermark, and we will ensure that there is some randomness in the embedding process. Therefore, the attacker cannot use the checksum to verify if you are using a certain base image. 
 <br><br>
 * Can attackers guess the tag of mine without access to the picture? 
 > Theoretically yes, but practically NO. Each tag is a 56-bit long random number. Even if the app has a million users, only 1/70000000000 of the tags are valid. 
