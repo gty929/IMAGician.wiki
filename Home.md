@@ -38,7 +38,7 @@ The following Q&A part helps further illustrate how each module works and, more 
 > We attach great importance to your privacy and hence our backend only asks for minimal information. 
 Your account password will be salted and hashed before being transmitted to the server. Your IP address is not recorded. The base image for digital watermarking also stays locally - only a secure hash is uploaded. The message part is a bit tricky. Since the image can only hold limited information, we have to store your watermark message on the Cloud. In our stretch goals, we intend to solve this privacy issue by encrypting all the information with a random key, which is generated locally and embedded in the image together with the tag. As the image is not uploaded, the server cannot decrypt the message.
 <br><br>
-* If I embed the same message twice, will the attacker know they are the same without a passcode?
+* If I embed the same message twice with the same passcode, will the attacker know they are the same without knowing the passcode?
 > No, random bits will be padded before encryption to prevent this problem.
 <br><br>
 * Will the image checksum reveal any information about the image I'm using?
