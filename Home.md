@@ -39,8 +39,11 @@ The following Q&A part helps further illustrate how each module works and, more 
 > We attach great importance to your privacy and hence our backend only asks for minimal information. 
 Your account password will be salted and hashed before being transmitted to the server. Your IP address is not recorded. The base image for digital watermarking also stays locally - only a secure hash is uploaded. The message part is a bit tricky. Since the image can only hold limited information, we have to store your watermark message on the Cloud. In our stretch goals, we intend to solve this privacy issue by encrypting all the information with a random key, which is generated locally and embedded in the image together with the tag. As the image is not uploaded, the server cannot decrypt the message.
 <br><br>
+* Will my Internet Providers know that I'm using the app?
+> Unfortunately, yes if they want. Nevertheless, all the data is transmitted securely based on the TLS 1.3 protocol. For extreme confidentiality, consider connecting to a VPN or a TOR network.
+<br><br>
 * If I embed the same message twice with the same passcode, will the attacker know they are the same without knowing the passcode?
-> No, random bits will be padded before encryption to prevent this problem.
+> No, random bits will be padded before encryption to prevent this problem. Nevertheless, encryption does not prevent the attacker from estimating the length of the message.
 <br><br>
 * Will the image checksum reveal any information about the image I'm using?
 > No, we will use SHA256 as the hashing function to generate a 64-bit checksum for the whole image, so you don't need to worry about the vulnerability of [ECB mode](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#Electronic_codebook_(ECB)). Also, the checksum is calculated for the image with the watermark, and we will ensure that there is some randomness in the embedding process. Therefore, the attacker cannot use the checksum to verify if you are using a certain base image. 
@@ -51,6 +54,8 @@ Your account password will be salted and hashed before being transmitted to the 
 * Can attackers determine the timestamp of my watermark by comparing tags?
 > No, because tags are not generated in increasing/decreasing order.
 <br><br>
+* What types of messages can I embed?
+> You can upload any type of data. For the viewer, though, the minimum viable product can only display text and images inside the app.
 * Can I authorize another user to reproduce the image?
 > Yes, you may customize an authorization message.
 <br><br>
