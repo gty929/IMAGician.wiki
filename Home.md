@@ -62,6 +62,9 @@ Your account password will be salted and hashed before being transmitted to the 
 * Can I use the app as a standard steganography tool?
 > Yes, you can choose not to reveal the username/timestamp and set a secure passcode for the message you intend to hide. Then, the app is effectively a standard steganography tool.
 <br><br>
+* Do I need a phone number or email address for login?
+> No, but there will be a captcha to prevent spam user registration and brute-force attacks.
+<br><br>
 # APIs and Controller
 
 # View UI/UX
