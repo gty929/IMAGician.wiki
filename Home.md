@@ -35,7 +35,7 @@ We list the Q&A to some common cybersecurity concerns to further illustrate how 
 > We attach great importance to your privacy and hence our backend only asks for minimal information. 
 Your account password will be salted and hashed before being transmitted to the server. Your IP address is not recorded. The base image for digital watermarking also stays locally - only a secure hash is uploaded. The message part is a bit tricky. Since the image can only hold limited information, we have to store your watermark message on the Cloud. In our stretch goals, we intend to solve this privacy issue by encrypting all the information with a random key, which is generated locally and embedded in the image together with the tag. As the image is not uploaded, the server cannot decrypt the message.
 <br><br>
-* Can I choose not to expose my username in the watermark?
+* Can I choose not to reveal my username in the watermark?
 > Yes, you may choose to keep your username and the timestamp information private when generating the watermark. You can later publish them when there is a copyright conflict.
 <br><br>
 * Can attackers guess the tag of mine without access to the picture? 
@@ -43,6 +43,11 @@ Your account password will be salted and hashed before being transmitted to the 
 <br><br>
 * Can attackers determine the timestamp of my watermark by comparing tags?
 > No, because tags are not generated in increasing/decreasing order.
+<br><br>
+
+* Can I use the app as a standard steganography tool?
+> Yes, you can choose not to reveal the username/timestamp and set a secure passcode for the message you intend to hide. Then, the app is effectively a standard steganography tool.
+
 <br><br>
 # APIs and Controller
 
