@@ -14,7 +14,7 @@ To generate a new digital watermark, a user must register and log into an Author
 
 Whoever receives the image, known as the Viewer, can retrieve the digital watermark without login. The app will extract the tag, query the server, and verify the image checksum. Aside from public messages, the viewer may also enter the passcode to access the encrypted messages.
 
-Here we list the Q&A to some common cybersecurity concerns. Note that some countermeasures are not guaranteed in the minimal viable product.
+To further illustrate how each module works, we list the Q&A to some common cybersecurity concerns. Note that some countermeasures are not guaranteed in the minimal viable product.
 #### Can attackers invalidate my watermark by modifying some pixels / taking a screenshot / adding noise / reformating / compressing / cropping the image?
 It depends on the steganography algorithm. We intend to use a robust model based on machine learning to resist most modifications. For example, [StegaStamp](https://github.com/tancik/StegaStamp) can retrieve the embedded information from an image that is printed out and rescanned. To destroy the watermark, the attacker has to modify the image thoroughly, creating identifiable artifacts. More discussion about the steganography algorithms can be found [here](https://github.com/gty929/IMAGician/wiki/Steganographic-Algorithms).
 
@@ -23,7 +23,7 @@ No, as long as the attacker does not know your account password. The checksum gu
 
 #### Will my private data be uploaded to the server?
 We attach great importance to your privacy and hence our backend only asks for minimal information. 
-Your account password will be salted and hashed before being transmitted to the server. Your IP address is not recorded. The base image for digital watermarking also stays locally - only a secure hash is uploaded. The message part is a bit tricky. Since the image can only store limited information, we have to store your watermark message on the Cloud. We intend to solve this privacy issue by encrypting all the information with a local random key, which is embedded in the image together with the tag. As the image is not uploaded, the server cannot decrypt the message.
+Your account password will be salted and hashed before being transmitted to the server. Your IP address is not recorded. The base image for digital watermarking also stays locally - only a secure hash is uploaded. The message part is a bit tricky. Since the image can only store limited information, we have to store your watermark message on the Cloud. We intend to solve this privacy issue by encrypting all the information with a random key, which is generated locally and embedded in the image together with the tag. As the image is not uploaded, the server cannot decrypt the message.
 
 #### Can I choose not to expose my username in the watermark?
 Yes, you may choose to keep your username and the timestamp information private when generating the watermark. You can later publish them when there is a copyright conflict.
@@ -32,7 +32,7 @@ Yes, you may choose to keep your username and the timestamp information private 
 Theoretically yes, but practically NO. Each tag is a 56-bit long random number. Even if the app has a million users, only 1/70000000000 of the tags are valid. 
 
 #### Can attackers determine the timestamp of my watermark by comparing tags?
-No, because tags are not generated in increasing order.
+No, because tags are not generated in increasing/decreasing order.
 
 # APIs and Controller
 
