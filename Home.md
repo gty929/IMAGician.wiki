@@ -23,20 +23,26 @@ To generate a new digital watermark, a user must register and log into an Author
 
 Whoever receives the image, known as the Viewer, can retrieve the digital watermark without login. The app will extract the tag, query the main handler, and verify the image checksum. Aside from public messages, the viewer may also enter the passcode to access the encrypted messages.
 
-We list the Q&A to some common cybersecurity concerns to further illustrate how each module works and, more importantly, why it is designed this way. Note that some security measures are not guaranteed in the minimal viable product.
+The following Q&A part helps further illustrate how each module works and, more importantly, why it is designed this way. Note that some security measures are not guaranteed in the minimal viable product.
 
 * Can attackers invalidate my watermark by modifying some pixels / taking a screenshot / adding noise / reformatting / compressing / cropping the image?
 > It depends on the steganography algorithm. For the minimum viable product, we intend to use the Least Significant Bit (LSB) method. By embedding redundant information, the watermark can resist cropping attacks. For the stretch goal, we intend to use a more robust model based on machine learning to resist most modifications. For example, [StegaStamp](https://github.com/tancik/StegaStamp) can retrieve the embedded information from an image that is printed out and rescanned. To destroy the watermark, the attacker has to modify the image thoroughly, creating identifiable artifacts. More discussion about the steganography algorithms can be found [here](https://github.com/gty929/IMAGician/wiki/Steganographic-Algorithms).
 <br><br>
 * Can attackers forge my watermark or photoshop the image without being noticed?
-> No, as long as the attacker does not know your account password. The checksum guarantees that the image cannot be modified without being noticed.
+> No, as long as the attacker doesn't know your account password, s/he cannot steal your identity. The checksum guarantees that the image cannot be modified without being noticed.
+<br><br>
+* Is the digital watermark still secure as everyone can use the app to extract the fingerprint?
+> Yes. Compared to traditional watermarks, hidden watermarks increase the barrier for various attacks. More importantly, the system does not count on steganography for security; rather, it relies on cryptography techniques, such as encryption, randomness, and secure hashing. 
 <br><br>
 * Will my private data be uploaded to the server?
 > We attach great importance to your privacy and hence our backend only asks for minimal information. 
 Your account password will be salted and hashed before being transmitted to the server. Your IP address is not recorded. The base image for digital watermarking also stays locally - only a secure hash is uploaded. The message part is a bit tricky. Since the image can only hold limited information, we have to store your watermark message on the Cloud. In our stretch goals, we intend to solve this privacy issue by encrypting all the information with a random key, which is generated locally and embedded in the image together with the tag. As the image is not uploaded, the server cannot decrypt the message.
 <br><br>
-* Can I choose not to reveal my username in the watermark?
-> Yes, you may choose to keep your username and the timestamp information private when generating the watermark. You can later publish them when there is a copyright conflict.
+* If I embed the same message twice, will the attacker know they are the same without a passcode?
+> No, random bits will be padded before encryption to prevent this problem.
+<br><br>
+* Will the image checksum reveal any information about the image I'm using?
+No, we will use SHA256 as the hashing function to generate a 64-bit checksum for the whole image, so you don't need to worry about the vulnerability of [ECB mode](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#Electronic_codebook_(ECB)). Also, the checksum is calculated for the image with the watermark, and we will ensure that there is some randomness in the embedding process. Therefore, the attacker cannot use the checksum to verify if you are using a certain base image. 
 <br><br>
 * Can attackers guess the tag of mine without access to the picture? 
 > Theoretically yes, but practically NO. Each tag is a 56-bit long random number. Even if the app has a million users, only 1/70000000000 of the tags are valid. 
@@ -44,10 +50,17 @@ Your account password will be salted and hashed before being transmitted to the 
 * Can attackers determine the timestamp of my watermark by comparing tags?
 > No, because tags are not generated in increasing/decreasing order.
 <br><br>
-
+* Can I authorize another user to reproduce the image?
+> Yes, you may customize an authorization message.
+<br><br>
+* Can I choose not to reveal my username in the watermark?
+> Yes, you may choose to keep your username and the timestamp information private when generating the watermark. You can later publish them when there is a copyright conflict.
+<br><br>
+* Can I use different usernames for different images?
+> Yes, you may register multiple accounts to achieve this purpose.
+<br><br>
 * Can I use the app as a standard steganography tool?
 > Yes, you can choose not to reveal the username/timestamp and set a secure passcode for the message you intend to hide. Then, the app is effectively a standard steganography tool.
-
 <br><br>
 # APIs and Controller
 
