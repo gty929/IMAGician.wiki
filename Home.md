@@ -10,11 +10,11 @@ In this section, we overview the project's model & system architecture and intro
 
 The system contains an Android frontend application and a Python backend server, communicating via HTTPS.
 
-To generate a new digital watermark, a user must register and log into an Author account. The app will then request a unique tag from the backend server and invoke the local [steganography](https://en.wikipedia.org/wiki/Steganography) SDK to embed the tag in the image provided by the user. Meanwhile, the user may add custom messages to the watermark and encrypt them with a passcode. Before exporting the "stamped" image, the app will upload all the messages along with the image checksum, and pair them with the tag in the database. A stretch goal would be to let the author edit the messages at any time unless the author asserts that the message is unalterable.
+To generate a new digital watermark, a user must register and log into an Author account. The app will then request a unique tag from the backend authentication handler and invoke the local [steganography](https://en.wikipedia.org/wiki/Steganography) SDK to embed the tag in the image provided by the user. Meanwhile, the user may add custom messages to the watermark and encrypt them with a passcode via the local crypto SDK. Before exporting the "stamped" image, the app will upload all the messages, along with the image checksum produced by the crypto SDK, and pair them with the tag in the database through the main handler.
 
 Whoever receives the image, known as the Viewer, can retrieve the digital watermark without login. The app will extract the tag, query the server, and verify the image checksum. Aside from public messages, the viewer may also enter the passcode to access the encrypted messages.
 
-Here we list the Q&A related to some common cybersecurity concerns. Note that some countermeasures are not guaranteed in the minimal viable product.
+Here we list the Q&A to some common cybersecurity concerns. Note that some countermeasures are not guaranteed in the minimal viable product.
 #### Can attackers invalidate my watermark by modifying some pixels / taking a screenshot / adding noise / reformating / compressing / cropping the image?
 It depends on the steganography algorithm. We intend to use a robust model based on machine learning to resist most modifications. For example, [StegaStamp](https://github.com/tancik/StegaStamp) can retrieve the embedded information from an image that is printed out and rescanned. To destroy the watermark, the attacker has to modify the image thoroughly, creating identifiable artifacts. More discussion about the steganography algorithms can be found [here](https://github.com/gty929/IMAGician/wiki/Steganographic-Algorithms).
 
