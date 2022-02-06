@@ -1,7 +1,6 @@
-Welcome to IMAGician wiki!
+Welcome to IMAGician Wiki!
 
 # Table of Contents: 
-This document consists of these six parts: 
 
 0. [Getting Started](https://github.com/gty929/IMAGician/wiki/0.-Getting-Started)
 1. [Model and Engine](https://github.com/gty929/IMAGician/wiki/1.-Model-and-Engine)
