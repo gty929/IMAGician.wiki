@@ -10,4 +10,4 @@ Welcome to IMAGician Wiki!
 
 [View UIUX](https://github.com/gty929/IMAGician/wiki/3.-View-UIUX)
 
-[Team Roster](https://github.com/gty929/IMAGician/wiki/4.-Team-Roster)
+[Team Roster](https://github.com/gty929/IMAGician/wiki/Team-Roster)
