@@ -6,6 +6,7 @@ The project manager of the team. Coordinated team members, managed the project's
 ### Xueshen Liu
 The system designer. Designed and documented the API between frontend and backend. Implemented the frontend user interface based on the user interview and UIUX design. As a frontend system developer, built features such as watermark examination, creations & requests retrieval, request send & handle, and designed object mode switching logic. Performed tests and fixed bugs.  
 ### Yu Pan
+The UI/UX designer and system developer. Designed the logo, the user interfaces, and the control flow of the app. Built the SQLite database and implemented some of the backend server endpoints interacting with user information, image information, and authorization information. 
 ### Puchen Xu
 ### Yingzhuo Yu
 Algorithm Developer. Implemented and optimized Least Significant Bit algorithm in stegnography. Solved the image data transference between Kotlin and Python. Deployed the [Chaquopy](https://chaquo.com/chaquopy/), the Python SDK for Android to provide LSB algorithm interface and documented its setup. Designed and documented UIUX.
